@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a11" />
+  <title>PELAGIC — Orbital Flight Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="sim" id="sim">
+    <canvas id="flight" aria-label="Animated orbital rocket launch simulator"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pelagic home"><span class="brand-mark">P<span>·</span></span><span class="brand-name">PELAGIC<span class="brand-sub">FLIGHT SYSTEMS</span></span></a>
+      <div class="mission-tag"><span class="live-dot"></span><span id="missionLabel">MISSION CONTROL</span><i> / </i><span>FLIGHT 001</span></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle music"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span id="soundLabel">SOUND ON</span></button>
+    </header>
+
+    <section class="hero-copy" id="heroCopy">
+      <div class="eyebrow"><span>01</span><span class="eyebrow-line"></span><span>HUMAN SPACEFLIGHT</span></div>
+      <h1>THE EDGE<br>OF <em>EVERYTHING.</em></h1>
+      <p class="intro">Earth is just the beginning. Take the controls of Starship and fly the first mission into the deep black.</p>
+      <div class="mission-facts"><div><span>VEHICLE</span><strong>STARSHIP <small>· SPACEX</small></strong></div><div><span>DESTINATION</span><strong>LOW EARTH ORBIT</strong></div></div>
+      <div class="hero-actions"><button class="play-button" id="playButton"><span class="play-icon">▶</span><span>PLAY NOW</span><span class="button-arrow">↗</span></button><button class="trailer-button" id="trailerButton"><span class="trailer-icon">▷</span> WATCH TRAILER <span class="duration">01:24</span></button></div>
+      <div class="key-hint"><span class="keycap">←</span><span class="keycap">→</span><span>STEER IN FLIGHT</span><span class="hint-divider">·</span><span>TOUCH FRIENDLY</span></div>
+    </section>
+
+    <section class="countdown-panel hidden" id="countdownPanel" aria-live="polite"><span class="eyebrow">T− MINUS</span><strong id="countdownNumber">05</strong><span class="countdown-caption">VEHICLE IS GO FOR LAUNCH</span><button id="abortButton">ABORT SEQUENCE <span>×</span></button></section>
+
+    <aside class="flight-hud" id="flightHud">
+      <div class="hud-heading"><span class="live-dot"></span><span id="phaseLabel">PAD 39A · STANDBY</span></div>
+      <div class="hud-readout"><span>MISSION TIME</span><strong id="missionTime">T− 00:00</strong></div>
+      <div class="hud-readout"><span>ALTITUDE</span><strong id="altitude">000 <small>KM</small></strong></div>
+      <div class="hud-readout"><span>VELOCITY</span><strong id="velocity">0000 <small>KM/H</small></strong></div>
+      <div class="hud-readout progress-readout"><span>FLIGHT PATH</span><div class="progress-track"><i id="progressFill"></i></div></div>
+      <div class="hud-tip" id="hudTip">WAITING FOR FLIGHT DIRECTOR</div>
+    </aside>
+
+    <nav class="camera-dock" aria-label="Camera selection">
+      <span class="dock-label">CAMERAS</span>
+      <button class="camera-button active" data-camera="wide"><span>01</span> WIDE</button>
+      <button class="camera-button" data-camera="plume"><span>02</span> PLUME</button>
+      <button class="camera-button" data-camera="onboard"><span>03</span> ONBOARD</button>
+    </nav>
+
+    <footer class="bottom-bar"><div class="location"><span class="location-dot"></span><span>KENNEDY SPACE CENTER</span><span class="footer-slash">/</span><span>FLORIDA, USA</span></div><div class="coordinates">28° 33′ 00″ N&nbsp;&nbsp; 80° 34′ 00″ W</div><div class="flight-status"><span id="statusText">SYSTEMS NOMINAL</span><span class="status-square"></span></div></footer>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="trailer-card hidden" id="trailerCard"><button class="trailer-close" id="trailerClose" aria-label="Close trailer">×</button><div class="trailer-kicker">PELAGIC ORIGINALS <span>· 01:24</span></div><strong id="trailerTitle">A NEW PERSPECTIVE</strong><p id="trailerCaption">From the coast of Florida to the edge of our world.</p><div class="trailer-progress"><i id="trailerProgress"></i></div><button class="trailer-skip" id="trailerSkip">SKIP FILM <span>↗</span></button></div>
+    <div class="mobile-steer" id="mobileSteer"><button data-steer="-1" aria-label="Steer left">←</button><span>STEER</span><button data-steer="1" aria-label="Steer right">→</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
